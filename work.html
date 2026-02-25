@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Offline Quiz</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; max-width: 600px; margin: auto; }
+        .question { font-weight: bold; margin-bottom: 10px; }
+        .options { margin-bottom: 20px; }
+        button { padding: 10px 20px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 5px; }
+        #result { margin-top: 20px; font-weight: bold; color: #28a745; }
+    </style>
+</head>
+<body>
+    <h2>Petroleum Engineering Quiz</h2>
+    <div id="quiz-container">
+        <p class="question">What is reservoir simulation?</p>
+        <div class="options">
+            <input type="radio" name="q1" value="a"> A) Physical drilling of multiple test wells.<br>
+            <input type="radio" name="q1" value="b"> B) The use of computer models to predict the flow of fluids through porous media.<br>
+            <input type="radio" name="q1" value="c"> C) Estimating the market price of crude oil.<br>
+            <input type="radio" name="q1" value="d"> D) Measuring the chemical composition of surface soil.
+        </div>
+        <button onclick="checkAnswer()">Submit Answer</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function checkAnswer() {
+            const selected = document.querySelector('input[name="q1"]:checked');
+            const resultDiv = document.getElementById('result');
+            if (selected && selected.value === 'b') {
+                resultDiv.innerText = "Correct! Reservoir simulation uses numerical models to forecast production and optimize recovery.";
+            } else if (selected) {
+                resultDiv.innerText = "Incorrect. Try again!";
+                resultDiv.style.color = "red";
+            } else {
+                resultDiv.innerText = "Please select an answer.";
+            }
+        }
+    </script>
+</body>
+</html>
